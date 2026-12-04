@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07080c"/>
+      <stop offset="1" stop-color="#0d1019"/>
+    </linearGradient>
+    <linearGradient id="acc" x1="0" x2="1">
+      <stop offset="0" stop-color="#8b5cf6"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="sweep" x1="0" x2="1">
+      <stop offset="0" stop-color="#8b5cf6" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#8b5cf6" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity=".035"/>
+    </pattern>
+    <clipPath id="c1"><rect x="690" y="108" height="24" width="0"><animate attributeName="width" values="0;0;360;360;0" keyTimes="0;.04;.14;.95;1" dur="12s" repeatCount="indefinite"/></rect></clipPath>
+    <clipPath id="c2"><rect x="690" y="132" height="24" width="0"><animate attributeName="width" values="0;0;360;360;0" keyTimes="0;.16;.22;.95;1" dur="12s" repeatCount="indefinite"/></rect></clipPath>
+    <clipPath id="c3"><rect x="690" y="164" height="24" width="0"><animate attributeName="width" values="0;0;360;360;0" keyTimes="0;.26;.36;.95;1" dur="12s" repeatCount="indefinite"/></rect></clipPath>
+    <clipPath id="c4"><rect x="690" y="188" height="24" width="0"><animate attributeName="width" values="0;0;360;360;0" keyTimes="0;.38;.46;.95;1" dur="12s" repeatCount="indefinite"/></rect></clipPath>
+    <clipPath id="c5"><rect x="690" y="220" height="24" width="0"><animate attributeName="width" values="0;0;360;360;0" keyTimes="0;.5;.58;.95;1" dur="12s" repeatCount="indefinite"/></rect></clipPath>
+    <radialGradient id="spot">
+      <stop offset="0" stop-color="#8b5cf6" stop-opacity=".35"/>
+      <stop offset=".5" stop-color="#22d3ee" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="reveal">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+    <pattern id="grid2" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#22d3ee" stroke-opacity=".5"/>
+      <circle cx="0" cy="0" r="1.6" fill="#22d3ee"/>
+    </pattern>
+    <mask id="lit" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="320">
+      <rect width="1200" height="320" fill="#000"/>
+      <circle r="150" fill="url(#reveal)">
+        <animateMotion dur="16s" repeatCount="indefinite" path="M200 120 C400 40 600 280 800 140 S1050 240 900 90 S400 290 200 120 Z"/>
+      </circle>
+    </mask>
+  </defs>
+  <style>
+    .sans { font-family: -apple-system, 'Segoe UI', 'Inter', Helvetica, Arial, sans-serif; }
+    .mono { font-family: 'SFMono-Regular', 'JetBrains Mono', Consolas, 'Liberation Mono', monospace; }
+    .in  { animation: fade 1.2s ease-out both; }
+    .in2 { animation: fade 1.2s .25s ease-out both; }
+    .in3 { animation: fade 1.2s .5s ease-out both; }
+    @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    .caret { animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .sweep { animation: move 8s ease-in-out infinite; }
+    @keyframes move { 0% { transform: translateX(-500px); } 100% { transform: translateX(1300px); } }
+    .pulse { animation: pulse 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { opacity: .25; } }
+    .wave { fill: none; stroke: url(#acc); stroke-width: 1.5; stroke-dasharray: 6 8; animation: dash 3s linear infinite; opacity: .55; }
+    @keyframes dash { to { stroke-dashoffset: -28; } }
+  </style>
+
+  <rect width="1200" height="320" fill="url(#bg)"/>
+  <rect width="1200" height="320" fill="url(#grid)"/>
+  <rect class="sweep" x="0" y="0" width="400" height="320" fill="url(#sweep)"/>
+
+  <!-- virtual cursor: spotlight + lit grid -->
+  <rect width="1200" height="320" fill="url(#grid2)" mask="url(#lit)"/>
+  <circle r="230" fill="url(#spot)">
+    <animateMotion dur="16s" repeatCount="indefinite" path="M200 120 C400 40 600 280 800 140 S1050 240 900 90 S400 290 200 120 Z"/>
+  </circle>
+
+  <!-- top / bottom rules -->
+  <rect x="70" y="40" width="1060" height="1" fill="#ffffff" fill-opacity=".08"/>
+  <rect x="70" y="290" width="1060" height="1" fill="#ffffff" fill-opacity=".08"/>
+  <path class="wave" d="M70 290 C 200 270 260 300 400 285 S 600 270 700 288"/>
+
+  <!-- left block -->
+  <g>
+    <circle class="pulse" cx="74" cy="76" r="3.5" fill="#22d3ee"/>
+    <text class="mono in" x="90" y="80" font-size="12" letter-spacing="3" fill="#8b93a7">COMPUTER ENGINEERING · UNIVERSITY OF RUHUNA</text>
+    <text class="sans in2" x="70" y="160" font-size="58" font-weight="700" fill="#f4f5f8" letter-spacing="-1">Chathumi</text>
+    <text class="sans in2" x="70" y="222" font-size="58" font-weight="700" fill="#f4f5f8" letter-spacing="-1">Senanayake</text>
+    <rect x="70" y="240" width="80" height="3" rx="1.5" fill="url(#acc)">
+      <animate attributeName="width" values="40;180;40" dur="6s" repeatCount="indefinite"/>
+    </rect>
+    <text class="mono in3" x="70" y="272" font-size="14" fill="#a5adc0">Web <tspan fill="#8b5cf6">/</tspan> AI</text>
+  </g>
+
+  <!-- terminal -->
+  <g>
+    <rect x="660" y="62" width="470" height="200" rx="10" fill="#0a0c12" stroke="#ffffff" stroke-opacity=".1"/>
+    <rect x="660" y="62" width="470" height="30" rx="10" fill="#ffffff" fill-opacity=".04"/>
+    <rect x="660" y="82" width="470" height="10" fill="#0a0c12"/>
+    <circle cx="682" cy="77" r="4" fill="#ffffff" fill-opacity=".18"/>
+    <circle cx="698" cy="77" r="4" fill="#ffffff" fill-opacity=".18"/>
+    <circle cx="714" cy="77" r="4" fill="#ffffff" fill-opacity=".18"/>
+    <text class="mono" x="895" y="81" font-size="11" fill="#6b7389" text-anchor="middle">chathumi@ruhuna: ~</text>
+
+    <g class="mono" font-size="14">
+      <g clip-path="url(#c1)"><text x="690" y="126"><tspan fill="#22d3ee">$</tspan><tspan fill="#e6e8ee"> whoami</tspan></text></g>
+      <g clip-path="url(#c2)"><text x="690" y="150" fill="#8b93a7">chathumi-senanayake</text></g>
+      <g clip-path="url(#c3)"><text x="690" y="182"><tspan fill="#22d3ee">$</tspan><tspan fill="#e6e8ee"> cat stack.txt</tspan></text></g>
+      <g clip-path="url(#c4)"><text x="690" y="206" fill="#8b93a7">vue · typescript · python · ml</text></g>
+      <g clip-path="url(#c5)"><text x="690" y="238"><tspan fill="#22d3ee">$</tspan><tspan fill="#e6e8ee"> status</tspan><tspan fill="#8b5cf6"> → building</tspan><tspan class="caret" fill="#22d3ee"> ▌</tspan></text></g>
+    </g>
+  </g>
+
+</svg>
