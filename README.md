@@ -29,8 +29,8 @@ I build web and AI projects, and I learn by shipping them.
 
 <div align="center">
 
-<img height="160" src="https://github-readme-stats.vercel.app/api?username=Chathumi-Senanayake&show_icons=true&theme=radical&hide_border=true" alt="Stats"/>
-<img height="160" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Chathumi-Senanayake&layout=compact&theme=radical&hide_border=true" alt="Top languages"/>
+<img height="160" src="https://github-readme-stats-fast.vercel.app/api?username=Chathumi-Senanayake&show_icons=true&theme=radical&hide_border=true" alt="Stats"/>
+<img height="160" src="https://github-readme-stats-fast.vercel.app/api/top-langs/?username=Chathumi-Senanayake&layout=compact&theme=radical&hide_border=true" alt="Top languages"/>
 
 [LinkedIn](https://linkedin.com/in/chathumi-senanayake-b4b404298) · [Email](mailto:chathusenanayake2003@gmail.com)
 
